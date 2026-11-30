@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/efuturetoday/ui-sdk-angular/compare/v0.6.0...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* update to @ui-sdk/core 0.1.0-beta.20 ([#27](https://github.com/efuturetoday/ui-sdk-angular/issues/27)) ([5a89f01](https://github.com/efuturetoday/ui-sdk-angular/commit/5a89f014cd47c1edcda2a52a37630e8740cb1767))
+
 ## [0.6.0](https://github.com/efuturetoday/ui-sdk-angular/compare/v0.5.0...v0.6.0) (2026-11-20)
 
 
