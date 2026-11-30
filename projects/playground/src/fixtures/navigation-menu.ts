@@ -1,5 +1,6 @@
 import { Component, signal } from "@angular/core"
 import type { ChangeDetails } from "@ui-sdk/core"
+import { indicatorOptions } from "tests/fixtures/page"
 import {
   navigationMenuAction,
   navigationMenuFixture as fixture,
@@ -113,7 +114,7 @@ import {
             >
           </li>
         </ul>
-        <div uiNavigationMenuIndicator class="nav-indicator"></div>
+        <div uiNavigationMenuIndicator class="nav-indicator" [followHover]="indicator.followHover"></div>
         @if (layout.viewport) {
           <div
             *uiNavigationMenuViewport="
@@ -133,6 +134,7 @@ import {
 class Fixture {
   protected readonly fixture = fixture
   protected readonly options = navigationMenuOptions()
+  protected readonly indicator = indicatorOptions()
   protected readonly layout = navigationMenuLayout()
   protected readonly action = signal("")
 

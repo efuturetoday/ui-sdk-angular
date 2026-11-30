@@ -13,10 +13,10 @@ updates:
       interval: weekly
     groups:
       angular:
-        patterns: ["@angular/*", "@angular-devkit/*", "ng-packagr"]
+        patterns: ["@angular/*", "@angular-devkit/*"]
       dev:
         dependency-type: development
-        exclude-patterns: ["@angular/*", "@angular-devkit/*", "ng-packagr"]
+        exclude-patterns: ["@angular/*", "@angular-devkit/*"]
     # ui-sdk updates come with its submodule and its specs, by hand.
     ignore:
       - dependency-name: "@ui-sdk/core"

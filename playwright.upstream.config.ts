@@ -75,7 +75,9 @@ const fixtures = new Set(
 const specs = readdirSync(specRoot).filter((file) => {
   if (
     !file.endsWith(".spec.ts") ||
-    /\.(kitchen-sink|counts|ssr)\.spec\.ts$/.test(file)
+    /\.(kitchen-sink|counts|ssr)\.spec\.ts$/.test(file) ||
+    // It compares each page with the one upstream's React playground renders.
+    file === "agent.rules.spec.ts"
   ) {
     return false
   }

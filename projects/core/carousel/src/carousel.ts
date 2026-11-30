@@ -88,6 +88,10 @@ class UiCarousel implements OnInit {
   readonly drag = input<boolean | undefined, unknown>(undefined, {
     transform: optionalBoolean,
   })
+  /** Stops it being a carousel for now, like at a breakpoint where the slides lay out as a grid: the parts drop their roles, styles and listeners, and the controls hide. */
+  readonly disabled = input<boolean | undefined, unknown>(undefined, {
+    transform: optionalBoolean,
+  })
   /** Pages and plays it from anywhere, and connects controls outside it. Create one with `createCarouselController()`. */
   readonly controller = input<CarouselController>()
   /** Logs every state change with its reason to the console, in development builds. */
@@ -125,6 +129,7 @@ class UiCarousel implements OnInit {
       skipSnaps: this.skipSnaps(),
       dragFree: this.dragFree(),
       drag: this.drag(),
+      disabled: this.disabled(),
       controller: this.controller(),
       debug: this.debug(),
       onPageChange: (page: number, details: CarouselPageChangeDetails) => {

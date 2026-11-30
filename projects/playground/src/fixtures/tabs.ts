@@ -1,6 +1,6 @@
 import { Component, signal } from "@angular/core"
 import type { ChangeDetails } from "@ui-sdk/core"
-import { tabsOptions } from "tests/fixtures/page"
+import { indicatorOptions, tabsOptions } from "tests/fixtures/page"
 import { tabsFixture } from "tests/fixtures/tabs"
 import {
   createTabsController,
@@ -33,7 +33,7 @@ import {
               {{ tab.label }}
             </button>
           }
-          <span uiTabsIndicator class="indicator"></span>
+          <span uiTabsIndicator class="indicator" [followHover]="indicator.followHover"></span>
         </div>
         @for (tab of fixture.tabs; track tab.value) {
           <div *uiTabsPanel="tab.value; keepMounted: options.keepMounted" class="panel">
@@ -54,6 +54,7 @@ class Fixture {
   protected readonly fixture = tabsFixture
   protected readonly controller = createTabsController()
   protected readonly options = tabsOptions()
+  protected readonly indicator = indicatorOptions()
   protected readonly action = signal("")
 
   protected onValueChange({
