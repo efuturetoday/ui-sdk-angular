@@ -15,6 +15,8 @@
 // - entry-types: each entry names its exports one by one, never `export *`,
 //   and each component's file re-exports every type core's entry for it
 //   exports, by name, in an `export type { } from "@ui-sdk/core/<name>"`.
+// - entry-exports: `exports` in the package's package.json lists every entry,
+//   since the build reads its entry points from there.
 import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -56,6 +58,7 @@ const surface = publicDeclarations()
 checkPublicDocs()
 checkStability()
 checkEntryTypes()
+checkEntryExports()
 
 for (const allowance of allowances) {
   console.log(allowance)
@@ -280,6 +283,24 @@ function checkEntryTypes() {
       resolved && program.getSourceFile(resolved.resolvedFileName)
     if (coreModule) {
       checkComponentTypes(source, specifier, coreModule)
+    }
+  }
+}
+
+function checkEntryExports() {
+  const manifest = path.join(library, "package.json")
+  const listed = JSON.parse(readFileSync(manifest, "utf8")).exports ?? {}
+  for (const entry of entries) {
+    const dir = path.relative(library, path.dirname(path.dirname(entry)))
+    const subpath = dir ? `./${dir}` : "."
+    const target = `./${path.relative(library, entry)}`
+    if (listed[subpath] !== target) {
+      violations.push({
+        file: path.relative(root, manifest),
+        line: 1,
+        rule: "entry-exports",
+        message: `list \`"${subpath}": "${target}"\` in \`exports\`.`,
+      })
     }
   }
 }
