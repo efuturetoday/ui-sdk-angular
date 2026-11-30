@@ -1,5 +1,6 @@
 import { Component, signal } from "@angular/core"
 import { LucideLoaderCircle } from "@lucide/angular"
+import type { ChangeSource } from "@ui-sdk/core"
 import {
   createSwitchController,
   type SwitchCheckedChangeReason,
@@ -44,9 +45,13 @@ class Example {
 
   protected onCheckedChange(
     next: boolean,
-    details: { reason: SwitchCheckedChangeReason; cancel: () => void }
+    details: {
+      reason: SwitchCheckedChangeReason
+      source: ChangeSource
+      cancel: () => void
+    }
   ) {
-    if (details.reason === "imperative") {
+    if (details.reason === "imperative" && details.source !== "agent") {
       return
     }
     details.cancel()

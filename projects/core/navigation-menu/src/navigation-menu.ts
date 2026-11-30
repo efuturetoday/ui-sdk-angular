@@ -429,7 +429,17 @@ class UiNavigationMenuViewport implements OnInit {
   exportAs: "uiNavigationMenuIndicator",
 })
 class UiNavigationMenuIndicator implements OnInit {
-  readonly #part = injectPart(injectHandle(navigationMenu), "indicator")
+  /** Follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list. */
+  readonly followHover = input<boolean | undefined, unknown>(undefined, {
+    transform: optionalBoolean,
+  })
+  readonly #part = injectPart(
+    injectHandle(navigationMenu),
+    "indicator",
+    () => ({
+      followHover: this.followHover(),
+    })
+  )
   /** The indicator's state. */
   readonly state = this.#part.state
 
@@ -445,6 +455,7 @@ export type {
   NavigationMenuContentProps,
   NavigationMenuContentState,
   NavigationMenuController,
+  NavigationMenuIndicatorProps,
   NavigationMenuIndicatorState,
   NavigationMenuItemProps,
   NavigationMenuItemState,

@@ -3,6 +3,7 @@ import {
   toolbarFixture as f,
   toolbarLocked,
   toolbarOptions,
+  toolbarRenderedToggle,
 } from "tests/fixtures/toolbar"
 import {
   UiMenu,
@@ -30,7 +31,7 @@ import {
 
 // Upstream's fixture. With ?locked, groups wrap Text style, Spellcheck and
 // Help, written out for each case: Angular has no wrapper a template adds or
-// leaves out.
+// leaves out. ?rendered-toggle puts the button and toggle on one element.
 @Component({
   selector: "app-fixture",
   imports: [
@@ -153,25 +154,47 @@ import {
         </div>
         @if (lockable) {
           <div uiToolbarGroup aria-label="Locked proofing" [disabled]="locked()">
-            <button
-            uiToggle
-            class="toggle"
-            (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
-          >
-            {{ f.spellcheck.label }}
-          </button>
+            @if (renderedToggle) {
+              <button
+                uiToolbarButton
+                uiToggle
+                class="toggle"
+                (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
+              >
+                {{ f.spellcheck.label }}
+              </button>
+            } @else {
+              <button
+                uiToggle
+                class="toggle"
+                (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
+              >
+                {{ f.spellcheck.label }}
+              </button>
+            }
           </div>
           <div uiToolbarGroup aria-label="Locked help" [disabled]="locked()">
             <a uiToolbarLink [href]="f.help.href">{{ f.help.label }}</a>
           </div>
         } @else {
-          <button
-            uiToggle
-            class="toggle"
-            (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
-          >
-            {{ f.spellcheck.label }}
-          </button>
+          @if (renderedToggle) {
+            <button
+              uiToolbarButton
+              uiToggle
+              class="toggle"
+              (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
+            >
+              {{ f.spellcheck.label }}
+            </button>
+          } @else {
+            <button
+              uiToggle
+              class="toggle"
+              (pressedChange)="action.set('spellcheck: ' + ($event ? 'on' : 'off'))"
+            >
+              {{ f.spellcheck.label }}
+            </button>
+          }
           <a uiToolbarLink [href]="f.help.href">{{ f.help.label }}</a>
         }
       </div>
@@ -188,6 +211,7 @@ class Fixture {
   protected readonly controller = createToolbarController()
   protected readonly action = signal("")
   protected readonly lockable = toolbarLocked()
+  protected readonly renderedToggle = toolbarRenderedToggle()
   protected readonly locked = signal(this.lockable)
   protected readonly groups = [
     { ...f.style, multiple: true },

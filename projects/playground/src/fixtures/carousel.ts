@@ -1,4 +1,4 @@
-import { Component, signal } from "@angular/core"
+import { afterNextRender, Component, signal } from "@angular/core"
 import { carouselFixture, carouselOptions } from "tests/fixtures/carousel"
 import {
   createCarouselController,
@@ -44,6 +44,7 @@ import {
         [interval]="opts.interval"
         [defaultPage]="opts.defaultPage"
         [drag]="opts.drag"
+        [disabled]="disabled()"
         [skipSnaps]="opts.skipSnaps"
         [dragFree]="opts.dragFree"
         [controller]="controller"
@@ -128,6 +129,16 @@ class Fixture {
   protected readonly action = signal("")
   protected readonly reason = signal("")
   protected readonly rested = signal("")
+  protected readonly disabled = signal(false)
+
+  constructor() {
+    afterNextRender(() => {
+      const media = this.o.disabledMedia
+      const change = () => this.disabled.set(!!media?.matches)
+      change()
+      media?.addEventListener("change", change)
+    })
+  }
 
   protected onPageChange(next: number, details: CarouselPageChangeDetails) {
     if (next === this.o.cancel) {

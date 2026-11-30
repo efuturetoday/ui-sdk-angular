@@ -162,7 +162,13 @@ class UiTabsTabIcon implements OnInit {
  */
 @Directive({ selector: "[uiTabsIndicator]", exportAs: "uiTabsIndicator" })
 class UiTabsIndicator implements OnInit {
-  readonly #part = injectPart(injectHandle(tabs), "indicator")
+  /** Follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list. */
+  readonly followHover = input<boolean | undefined, unknown>(undefined, {
+    transform: optionalBoolean,
+  })
+  readonly #part = injectPart(injectHandle(tabs), "indicator", () => ({
+    followHover: this.followHover(),
+  }))
   /** The indicator's state. */
   readonly state = this.#part.state
 
@@ -219,6 +225,7 @@ export type {
   TabsChangeOptions,
   TabsController,
   TabsDirection,
+  TabsIndicatorProps,
   TabsIndicatorState,
   TabsListState,
   TabsOptions,

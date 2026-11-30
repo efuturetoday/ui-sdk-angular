@@ -1,5 +1,8 @@
 import { Component, signal } from "@angular/core"
-import { segmentedControlOptions } from "tests/fixtures/page"
+import {
+  indicatorOptions,
+  segmentedControlOptions,
+} from "tests/fixtures/page"
 import { segmentedControlFixture } from "tests/fixtures/segmented-control"
 import {
   createSegmentedControlController,
@@ -30,7 +33,7 @@ import {
         [controller]="controller"
         (beforeValueChange)="onValueChange($event)"
       >
-        <span uiSegmentedControlIndicator></span>
+        <span uiSegmentedControlIndicator [followHover]="indicator.followHover"></span>
         @for (item of fixture.items; track item.value) {
           <button uiSegmentedControlItem #segment="uiSegmentedControlItem" [value]="item.value" [disabled]="item.disabled">
             {{ item.label }}
@@ -51,6 +54,7 @@ class Fixture {
   protected readonly fixture = segmentedControlFixture
   protected readonly controller = createSegmentedControlController()
   protected readonly options = segmentedControlOptions()
+  protected readonly indicator = indicatorOptions()
   protected readonly action = signal("")
   protected readonly submitted = signal("")
 

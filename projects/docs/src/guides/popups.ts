@@ -62,6 +62,14 @@ import { CodeBlock } from "./code"
         , to never show one.
       </p>
       <app-code [code]="sheet" />
+      <p>
+        A sheet sets
+        <code>--available-height</code>
+        on its content to the room above the on-screen keyboard, as a popover
+        sets it to the room beside its trigger. One
+        <code>max-height: var(--available-height)</code>
+        fits the content either way.
+      </p>
     </section>
 
     <section id="overlays" data-title="Toasts and Confirmations">

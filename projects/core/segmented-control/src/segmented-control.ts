@@ -179,7 +179,17 @@ class UiSegmentedControlItem implements OnInit {
   exportAs: "uiSegmentedControlIndicator",
 })
 class UiSegmentedControlIndicator implements OnInit {
-  readonly #part = injectPart(injectHandle(segmentedControl), "indicator")
+  /** Follows the item under the pointer, and goes back to the checked one when the pointer leaves the control. */
+  readonly followHover = input<boolean | undefined, unknown>(undefined, {
+    transform: optionalBoolean,
+  })
+  readonly #part = injectPart(
+    injectHandle(segmentedControl),
+    "indicator",
+    () => ({
+      followHover: this.followHover(),
+    })
+  )
   /** The indicator's state. */
   readonly state = this.#part.state
 
@@ -238,6 +248,7 @@ export type {
   SegmentedControlChangeOptions,
   SegmentedControlController,
   SegmentedControlDirection,
+  SegmentedControlIndicatorProps,
   SegmentedControlIndicatorState,
   SegmentedControlItemProps,
   SegmentedControlItemState,
