@@ -82,7 +82,7 @@
   padding-block: 2.5rem 2rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
+  scrollbar-width: thin;
 }
 
 .components {
